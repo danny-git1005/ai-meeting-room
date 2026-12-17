@@ -1,0 +1,8 @@
+{
+  "name": "ai-meeting-room",
+  "private": true,
+  "description": "AI 會議室：讓 Claude、GPT、Gemini 在本機網頁上一起開會（不需要安裝任何套件）",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\""
+  }
+}

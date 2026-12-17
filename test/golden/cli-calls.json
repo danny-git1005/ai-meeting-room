@@ -1,0 +1,2583 @@
+[
+  {
+    "case": "claude 一般發言",
+    "calls": [
+      {
+        "name": "claude",
+        "args": [
+          "-p",
+          "--system-prompt-file",
+          "<B>/tmp/ai-meeting-room/system.txt",
+          "--tools",
+          "",
+          "--setting-sources",
+          "",
+          "--disable-slash-commands",
+          "--strict-mcp-config",
+          "--no-session-persistence",
+          "--output-format",
+          "json",
+          "--model",
+          "opus"
+        ],
+        "stdin": "提示詞 A",
+        "cwd": "<B>/app/workspace"
+      }
+    ],
+    "fetches": [],
+    "notes": [],
+    "result": {
+      "text": "這是 Claude 的發言。",
+      "usage": {
+        "input": 15,
+        "cached": 3,
+        "output": 5
+      }
+    }
+  },
+  {
+    "case": "claude 沒指定模型（用設定的預設）",
+    "calls": [
+      {
+        "name": "claude",
+        "args": [
+          "-p",
+          "--system-prompt-file",
+          "<B>/tmp/ai-meeting-room/system.txt",
+          "--tools",
+          "",
+          "--setting-sources",
+          "",
+          "--disable-slash-commands",
+          "--strict-mcp-config",
+          "--no-session-persistence",
+          "--output-format",
+          "json",
+          "--model",
+          "opus"
+        ],
+        "stdin": "提示詞 B",
+        "cwd": "<B>/app/workspace"
+      }
+    ],
+    "fetches": [],
+    "notes": [],
+    "result": {
+      "text": "這是 Claude 的發言。",
+      "usage": {
+        "input": 15,
+        "cached": 3,
+        "output": 5
+      }
+    }
+  },
+  {
+    "case": "claude 模型空字串",
+    "calls": [
+      {
+        "name": "claude",
+        "args": [
+          "-p",
+          "--system-prompt-file",
+          "<B>/tmp/ai-meeting-room/system.txt",
+          "--tools",
+          "",
+          "--setting-sources",
+          "",
+          "--disable-slash-commands",
+          "--strict-mcp-config",
+          "--no-session-persistence",
+          "--output-format",
+          "json"
+        ],
+        "stdin": "提示詞",
+        "cwd": "<B>/app/workspace"
+      }
+    ],
+    "fetches": [],
+    "notes": [],
+    "result": {
+      "text": "這是 Claude 的發言。",
+      "usage": {
+        "input": 15,
+        "cached": 3,
+        "output": 5
+      }
+    }
+  },
+  {
+    "case": "claude 上網搜尋",
+    "calls": [
+      {
+        "name": "claude",
+        "args": [
+          "-p",
+          "--system-prompt-file",
+          "<B>/tmp/ai-meeting-room/system-web.txt",
+          "--tools",
+          "WebSearch,WebFetch",
+          "--allowedTools",
+          "WebSearch,WebFetch",
+          "--setting-sources",
+          "",
+          "--disable-slash-commands",
+          "--strict-mcp-config",
+          "--no-session-persistence",
+          "--output-format",
+          "json",
+          "--model",
+          "sonnet"
+        ],
+        "stdin": "提示詞 web",
+        "cwd": "<B>/app/workspace"
+      }
+    ],
+    "fetches": [],
+    "notes": [],
+    "result": {
+      "text": "這是 Claude 的發言。",
+      "usage": {
+        "input": 112,
+        "cached": 4,
+        "output": 26
+      }
+    }
+  },
+  {
+    "case": "claude 附圖",
+    "calls": [
+      {
+        "name": "claude",
+        "args": [
+          "-p",
+          "--system-prompt-file",
+          "<B>/tmp/ai-meeting-room/system.txt",
+          "--tools",
+          "",
+          "--setting-sources",
+          "",
+          "--disable-slash-commands",
+          "--strict-mcp-config",
+          "--no-session-persistence",
+          "--input-format",
+          "stream-json",
+          "--output-format",
+          "stream-json",
+          "--verbose",
+          "--model",
+          "opus"
+        ],
+        "stdin": "{\"type\":\"user\",\"message\":{\"role\":\"user\",\"content\":[{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"media_type\":\"image/png\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==\"}},{\"type\":\"text\",\"text\":\"提示詞 img\"}]}}\n",
+        "cwd": "<B>/app/workspace"
+      }
+    ],
+    "fetches": [],
+    "notes": [],
+    "result": {
+      "text": "這是 Claude 的發言。",
+      "usage": {
+        "input": 15,
+        "cached": 3,
+        "output": 5
+      }
+    }
+  },
+  {
+    "case": "claude 附圖＋上網",
+    "calls": [
+      {
+        "name": "claude",
+        "args": [
+          "-p",
+          "--system-prompt-file",
+          "<B>/tmp/ai-meeting-room/system-web.txt",
+          "--tools",
+          "WebSearch,WebFetch",
+          "--allowedTools",
+          "WebSearch,WebFetch",
+          "--setting-sources",
+          "",
+          "--disable-slash-commands",
+          "--strict-mcp-config",
+          "--no-session-persistence",
+          "--input-format",
+          "stream-json",
+          "--output-format",
+          "stream-json",
+          "--verbose",
+          "--model",
+          "opus"
+        ],
+        "stdin": "{\"type\":\"user\",\"message\":{\"role\":\"user\",\"content\":[{\"type\":\"image\",\"source\":{\"type\":\"base64\",\"media_type\":\"image/png\",\"data\":\"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==\"}},{\"type\":\"text\",\"text\":\"提示詞 img web\"}]}}\n",
+        "cwd": "<B>/app/workspace"
+      }
+    ],
+    "fetches": [],
+    "notes": [],
+    "result": {
+      "text": "這是 Claude 的發言。",
+      "usage": {
+        "input": 112,
+        "cached": 4,
+        "output": 26
+      }
+    }
+  },
+  {
+    "case": "claude 主席",
+    "calls": [
+      {
+        "name": "claude",
+        "args": [
+          "-p",
+          "--system-prompt-file",
+          "<B>/tmp/ai-meeting-room/system-chair.txt",
+          "--tools",
+          "",
+          "--setting-sources",
+          "",
+          "--disable-slash-commands",
+          "--strict-mcp-config",
+          "--no-session-persistence",
+          "--output-format",
+          "json",
+          "--model",
+          "haiku"
+        ],
+        "stdin": "主席提示詞",
+        "cwd": "<B>/app/workspace"
+      }
+    ],
+    "fetches": [],
+    "notes": [],
+    "result": {
+      "text": "好的，安排如下：\n```json\n{\"next\":[],\"directive\":{},\"consensus\":0.5,\"open_issues\":[\"尚待釐清的問題\"],\"stop\":false,\"reason\":\"測試安排\"}\n```",
+      "usage": {
+        "input": 15,
+        "cached": 3,
+        "output": 5
+      }
+    }
+  },
+  {
+    "case": "claude 記憶整理",
+    "calls": [
+      {
+        "name": "claude",
+        "args": [
+          "-p",
+          "--system-prompt-file",
+          "<B>/tmp/ai-meeting-room/system-memory.txt",
+          "--tools",
+          "",
+          "--setting-sources",
+          "",
+          "--disable-slash-commands",
+          "--strict-mcp-config",
+          "--no-session-persistence",
+          "--output-format",
+          "json",
+          "--model",
+          "haiku"
+        ],
+        "stdin": "記憶提示詞",
+        "cwd": "<B>/app/workspace"
+      }
+    ],
+    "fetches": [],
+    "notes": [],
+    "result": {
+      "text": "{\"decisions\": [\"決議甲\"], \"facts\": [\"事實乙\"], \"todos\": [\"待辦丙\"]}",
+      "usage": {
+        "input": 15,
+        "cached": 3,
+        "output": 5
+      }
+    }
+  },
+  {
+    "case": "claude 不認得的 sysRole",
+    "calls": [
+      {
+        "name": "claude",
+        "args": [
+          "-p",
+          "--system-prompt-file",
+          "<B>/tmp/ai-meeting-room/system.txt",
+          "--tools",
+          "",
+          "--setting-sources",
+          "",
+          "--disable-slash-commands",
+          "--strict-mcp-config",
+          "--no-session-persistence",
+          "--output-format",
+          "json",
+          "--model",
+          "opus"
+        ],
+        "stdin": "提示詞",
+        "cwd": "<B>/app/workspace"
+      }
+    ],
+    "fetches": [],
+    "notes": [],
+    "result": {
+      "text": "這是 Claude 的發言。",
+      "usage": {
+        "input": 15,
+        "cached": 3,
+        "output": 5
+      }
+    }
+  },
+  {
+    "case": "gpt 一般發言（預設模型）",
+    "calls": [
+      {
+        "name": "codex",
+        "args": [
+          "exec",
+          "--skip-git-repo-check",
+          "--ephemeral",
+          "--sandbox",
+          "read-only",
+          "--color",
+          "never",
+          "--json",
+          "-o",
+          "<B>/tmp/ai-meeting-room/codex-<TAG>.txt",
+          "--disable",
+          "plugins",
+          "--disable",
+          "apps",
+          "--disable",
+          "browser_use",
+          "--disable",
+          "browser_use_external",
+          "--disable",
+          "computer_use",
+          "--disable",
+          "image_generation",
+          "--disable",
+          "multi_agent",
+          "--disable",
+          "goals",
+          "--disable",
+          "skill_search",
+          "--disable",
+          "tool_suggest",
+          "--disable",
+          "view_image",
+          "--disable",
+          "sleep_tool",
+          "--disable",
+          "shell_tool",
+          "--disable",
+          "unified_exec",
+          "--disable",
+          "in_app_browser",
+          "--disable",
+          "hooks",
+          "--disable",
+          "skill_mcp_dependency_install",
+          "--disable",
+          "workspace_dependencies",
+          "--disable",
+          "remote_plugin",
+          "--disable",
+          "plugin_sharing",
+          "-c",
+          "model_instructions_file='<B>/tmp/ai-meeting-room/system.txt'",
+          "-c",
+          "web_search=disabled",
+          "-"
+        ],
+        "stdin": "提示詞 G",
+        "cwd": "<B>/app/workspace"
+      }
+    ],
+    "fetches": [],
+    "notes": [],
+    "result": {
+      "text": "這是 GPT 的發言。",
+      "usage": {
+        "input": 20,
+        "cached": 4,
+        "output": 6
+      }
+    }
+  },
+  {
+    "case": "gpt 指定模型＋上網",
+    "calls": [
+      {
+        "name": "codex",
+        "args": [
+          "exec",
+          "--skip-git-repo-check",
+          "--ephemeral",
+          "--sandbox",
+          "read-only",
+          "--color",
+          "never",
+          "--json",
+          "-o",
+          "<B>/tmp/ai-meeting-room/codex-<TAG>.txt",
+          "--disable",
+          "plugins",
+          "--disable",
+          "apps",
+          "--disable",
+          "browser_use",
+          "--disable",
+          "browser_use_external",
+          "--disable",
+          "computer_use",
+          "--disable",
+          "image_generation",
+          "--disable",
+          "multi_agent",
+          "--disable",
+          "goals",
+          "--disable",
+          "skill_search",
+          "--disable",
+          "tool_suggest",
+          "--disable",
+          "view_image",
+          "--disable",
+          "sleep_tool",
+          "--disable",
+          "shell_tool",
+          "--disable",
+          "unified_exec",
+          "--disable",
+          "in_app_browser",
+          "--disable",
+          "hooks",
+          "--disable",
+          "skill_mcp_dependency_install",
+          "--disable",
+          "workspace_dependencies",
+          "--disable",
+          "remote_plugin",
+          "--disable",
+          "plugin_sharing",
+          "-c",
+          "model_instructions_file='<B>/tmp/ai-meeting-room/system-web.txt'",
+          "-c",
+          "web_search=live",
+          "-m",
+          "gpt-6.2-sol",
+          "-"
+        ],
+        "stdin": "提示詞 G web",
+        "cwd": "<B>/app/workspace"
+      }
+    ],
+    "fetches": [],
+    "notes": [],
+    "result": {
+      "text": "這是 GPT 的發言。",
+      "usage": {
+        "input": 20,
+        "cached": 4,
+        "output": 6
+      }
+    }
+  },
+  {
+    "case": "gpt 附圖",
+    "calls": [
+      {
+        "name": "codex",
+        "args": [
+          "exec",
+          "--skip-git-repo-check",
+          "--ephemeral",
+          "--sandbox",
+          "read-only",
+          "--color",
+          "never",
+          "-i",
+          "<B>/tmp/ai-meeting-room/codex-<TAG>-0.png",
+          "-i",
+          "<B>/tmp/ai-meeting-room/codex-<TAG>-1.png",
+          "--json",
+          "-o",
+          "<B>/tmp/ai-meeting-room/codex-<TAG>.txt",
+          "--disable",
+          "plugins",
+          "--disable",
+          "apps",
+          "--disable",
+          "browser_use",
+          "--disable",
+          "browser_use_external",
+          "--disable",
+          "computer_use",
+          "--disable",
+          "image_generation",
+          "--disable",
+          "multi_agent",
+          "--disable",
+          "goals",
+          "--disable",
+          "skill_search",
+          "--disable",
+          "tool_suggest",
+          "--disable",
+          "view_image",
+          "--disable",
+          "sleep_tool",
+          "--disable",
+          "shell_tool",
+          "--disable",
+          "unified_exec",
+          "--disable",
+          "in_app_browser",
+          "--disable",
+          "hooks",
+          "--disable",
+          "skill_mcp_dependency_install",
+          "--disable",
+          "workspace_dependencies",
+          "--disable",
+          "remote_plugin",
+          "--disable",
+          "plugin_sharing",
+          "-c",
+          "model_instructions_file='<B>/tmp/ai-meeting-room/system.txt'",
+          "-c",
+          "web_search=disabled",
+          "-"
+        ],
+        "stdin": "提示詞 G img",
+        "cwd": "<B>/app/workspace"
+      }
+    ],
+    "fetches": [],
+    "notes": [],
+    "result": {
+      "text": "這是 GPT 的發言。",
+      "usage": {
+        "input": 20,
+        "cached": 4,
+        "output": 6
+      }
+    }
+  },
+  {
+    "case": "gpt 關掉精簡模式",
+    "calls": [
+      {
+        "name": "codex",
+        "args": [
+          "exec",
+          "--skip-git-repo-check",
+          "--ephemeral",
+          "--sandbox",
+          "read-only",
+          "--color",
+          "never",
+          "--json",
+          "-o",
+          "<B>/tmp/ai-meeting-room/codex-<TAG>.txt",
+          "-"
+        ],
+        "stdin": "提示詞",
+        "cwd": "<B>/app/workspace"
+      }
+    ],
+    "fetches": [],
+    "notes": [],
+    "result": {
+      "text": "這是 GPT 的發言。",
+      "usage": {
+        "input": 20,
+        "cached": 4,
+        "output": 6
+      }
+    }
+  },
+  {
+    "case": "gpt 關掉精簡模式＋上網",
+    "calls": [
+      {
+        "name": "codex",
+        "args": [
+          "exec",
+          "--skip-git-repo-check",
+          "--ephemeral",
+          "--sandbox",
+          "read-only",
+          "--color",
+          "never",
+          "--json",
+          "-o",
+          "<B>/tmp/ai-meeting-room/codex-<TAG>.txt",
+          "-c",
+          "web_search=live",
+          "-"
+        ],
+        "stdin": "提示詞",
+        "cwd": "<B>/app/workspace"
+      }
+    ],
+    "fetches": [],
+    "notes": [],
+    "result": {
+      "text": "這是 GPT 的發言。",
+      "usage": {
+        "input": 20,
+        "cached": 4,
+        "output": 6
+      }
+    }
+  },
+  {
+    "case": "gpt 主席",
+    "calls": [
+      {
+        "name": "codex",
+        "args": [
+          "exec",
+          "--skip-git-repo-check",
+          "--ephemeral",
+          "--sandbox",
+          "read-only",
+          "--color",
+          "never",
+          "--json",
+          "-o",
+          "<B>/tmp/ai-meeting-room/codex-<TAG>.txt",
+          "--disable",
+          "plugins",
+          "--disable",
+          "apps",
+          "--disable",
+          "browser_use",
+          "--disable",
+          "browser_use_external",
+          "--disable",
+          "computer_use",
+          "--disable",
+          "image_generation",
+          "--disable",
+          "multi_agent",
+          "--disable",
+          "goals",
+          "--disable",
+          "skill_search",
+          "--disable",
+          "tool_suggest",
+          "--disable",
+          "view_image",
+          "--disable",
+          "sleep_tool",
+          "--disable",
+          "shell_tool",
+          "--disable",
+          "unified_exec",
+          "--disable",
+          "in_app_browser",
+          "--disable",
+          "hooks",
+          "--disable",
+          "skill_mcp_dependency_install",
+          "--disable",
+          "workspace_dependencies",
+          "--disable",
+          "remote_plugin",
+          "--disable",
+          "plugin_sharing",
+          "-c",
+          "model_instructions_file='<B>/tmp/ai-meeting-room/system-chair.txt'",
+          "-c",
+          "web_search=disabled",
+          "-"
+        ],
+        "stdin": "主席提示詞",
+        "cwd": "<B>/app/workspace"
+      }
+    ],
+    "fetches": [],
+    "notes": [],
+    "result": {
+      "text": "好的，安排如下：\n```json\n{\"next\":[],\"directive\":{},\"consensus\":0.5,\"open_issues\":[\"尚待釐清的問題\"],\"stop\":false,\"reason\":\"測試安排\"}\n```",
+      "usage": {
+        "input": 20,
+        "cached": 4,
+        "output": 6
+      }
+    }
+  },
+  {
+    "case": "gpt 記憶整理",
+    "calls": [
+      {
+        "name": "codex",
+        "args": [
+          "exec",
+          "--skip-git-repo-check",
+          "--ephemeral",
+          "--sandbox",
+          "read-only",
+          "--color",
+          "never",
+          "--json",
+          "-o",
+          "<B>/tmp/ai-meeting-room/codex-<TAG>.txt",
+          "--disable",
+          "plugins",
+          "--disable",
+          "apps",
+          "--disable",
+          "browser_use",
+          "--disable",
+          "browser_use_external",
+          "--disable",
+          "computer_use",
+          "--disable",
+          "image_generation",
+          "--disable",
+          "multi_agent",
+          "--disable",
+          "goals",
+          "--disable",
+          "skill_search",
+          "--disable",
+          "tool_suggest",
+          "--disable",
+          "view_image",
+          "--disable",
+          "sleep_tool",
+          "--disable",
+          "shell_tool",
+          "--disable",
+          "unified_exec",
+          "--disable",
+          "in_app_browser",
+          "--disable",
+          "hooks",
+          "--disable",
+          "skill_mcp_dependency_install",
+          "--disable",
+          "workspace_dependencies",
+          "--disable",
+          "remote_plugin",
+          "--disable",
+          "plugin_sharing",
+          "-c",
+          "model_instructions_file='<B>/tmp/ai-meeting-room/system-memory.txt'",
+          "-c",
+          "web_search=disabled",
+          "-"
+        ],
+        "stdin": "記憶提示詞",
+        "cwd": "<B>/app/workspace"
+      }
+    ],
+    "fetches": [],
+    "notes": [],
+    "result": {
+      "text": "{\"decisions\": [\"決議甲\"], \"facts\": [\"事實乙\"], \"todos\": [\"待辦丙\"]}",
+      "usage": {
+        "input": 20,
+        "cached": 4,
+        "output": 6
+      }
+    }
+  },
+  {
+    "case": "gpt 沒指定模型（undefined）",
+    "calls": [
+      {
+        "name": "codex",
+        "args": [
+          "exec",
+          "--skip-git-repo-check",
+          "--ephemeral",
+          "--sandbox",
+          "read-only",
+          "--color",
+          "never",
+          "--json",
+          "-o",
+          "<B>/tmp/ai-meeting-room/codex-<TAG>.txt",
+          "--disable",
+          "plugins",
+          "--disable",
+          "apps",
+          "--disable",
+          "browser_use",
+          "--disable",
+          "browser_use_external",
+          "--disable",
+          "computer_use",
+          "--disable",
+          "image_generation",
+          "--disable",
+          "multi_agent",
+          "--disable",
+          "goals",
+          "--disable",
+          "skill_search",
+          "--disable",
+          "tool_suggest",
+          "--disable",
+          "view_image",
+          "--disable",
+          "sleep_tool",
+          "--disable",
+          "shell_tool",
+          "--disable",
+          "unified_exec",
+          "--disable",
+          "in_app_browser",
+          "--disable",
+          "hooks",
+          "--disable",
+          "skill_mcp_dependency_install",
+          "--disable",
+          "workspace_dependencies",
+          "--disable",
+          "remote_plugin",
+          "--disable",
+          "plugin_sharing",
+          "-c",
+          "model_instructions_file='<B>/tmp/ai-meeting-room/system.txt'",
+          "-c",
+          "web_search=disabled",
+          "-m",
+          "gpt-6-luna",
+          "-"
+        ],
+        "stdin": "提示詞",
+        "cwd": "<B>/app/workspace"
+      }
+    ],
+    "fetches": [],
+    "notes": [],
+    "result": {
+      "text": "這是 GPT 的發言。",
+      "usage": {
+        "input": 20,
+        "cached": 4,
+        "output": 6
+      }
+    }
+  },
+  {
+    "case": "gemini agy 一般發言",
+    "calls": [
+      {
+        "name": "agy",
+        "args": [
+          "--input-format",
+          "stream-json",
+          "--output-format",
+          "stream-json",
+          "--disable-slash-commands",
+          "--model",
+          "gemini-4-neon-medium",
+          "--agent",
+          "ai-meeting",
+          "--settings",
+          "<B>/tmp/ai-meeting-room/agy-settings.json"
+        ],
+        "stdin": "{\"event\":\"user\",\"message\":{\"content\":\"提示詞 M\"}}\n",
+        "cwd": "<B>/app/workspace"
+      }
+    ],
+    "fetches": [],
+    "notes": [],
+    "result": {
+      "text": "這是 Gemini 的發言。",
+      "model": "gemini-4-neon-medium",
+      "usage": {
+        "input": 30,
+        "cached": 5,
+        "output": 7
+      }
+    }
+  },
+  {
+    "case": "gemini agy 指定模型＋上網",
+    "calls": [
+      {
+        "name": "agy",
+        "args": [
+          "--input-format",
+          "stream-json",
+          "--output-format",
+          "stream-json",
+          "--disable-slash-commands",
+          "--model",
+          "gemini-4-neon-high",
+          "--agent",
+          "ai-meeting-web",
+          "--settings",
+          "<B>/tmp/ai-meeting-room/agy-settings-web.json"
+        ],
+        "stdin": "{\"event\":\"user\",\"message\":{\"content\":\"提示詞 M web\"}}\n",
+        "cwd": "<B>/app/workspace"
+      }
+    ],
+    "fetches": [],
+    "notes": [],
+    "result": {
+      "text": "這是 Gemini 的發言。",
+      "model": "gemini-4-neon-high",
+      "usage": {
+        "input": 30,
+        "cached": 5,
+        "output": 7
+      }
+    }
+  },
+  {
+    "case": "gemini agy 主席",
+    "calls": [
+      {
+        "name": "agy",
+        "args": [
+          "--input-format",
+          "stream-json",
+          "--output-format",
+          "stream-json",
+          "--disable-slash-commands",
+          "--model",
+          "gemini-4-neon-low",
+          "--agent",
+          "ai-meeting-chair",
+          "--settings",
+          "<B>/tmp/ai-meeting-room/agy-settings.json"
+        ],
+        "stdin": "{\"event\":\"user\",\"message\":{\"content\":\"主席提示詞\"}}\n",
+        "cwd": "<B>/app/workspace"
+      }
+    ],
+    "fetches": [],
+    "notes": [],
+    "result": {
+      "text": "好的，安排如下：\n```json\n{\"next\":[],\"directive\":{},\"consensus\":0.5,\"open_issues\":[\"尚待釐清的問題\"],\"stop\":false,\"reason\":\"測試安排\"}\n```",
+      "model": "gemini-4-neon-low",
+      "usage": {
+        "input": 30,
+        "cached": 5,
+        "output": 7
+      }
+    }
+  },
+  {
+    "case": "gemini agy 記憶整理",
+    "calls": [
+      {
+        "name": "agy",
+        "args": [
+          "--input-format",
+          "stream-json",
+          "--output-format",
+          "stream-json",
+          "--disable-slash-commands",
+          "--model",
+          "gemini-4-neon-low",
+          "--agent",
+          "ai-meeting-memory",
+          "--settings",
+          "<B>/tmp/ai-meeting-room/agy-settings.json"
+        ],
+        "stdin": "{\"event\":\"user\",\"message\":{\"content\":\"記憶提示詞\"}}\n",
+        "cwd": "<B>/app/workspace"
+      }
+    ],
+    "fetches": [],
+    "notes": [],
+    "result": {
+      "text": "{\"decisions\": [\"決議甲\"], \"facts\": [\"事實乙\"], \"todos\": [\"待辦丙\"]}",
+      "model": "gemini-4-neon-low",
+      "usage": {
+        "input": 30,
+        "cached": 5,
+        "output": 7
+      }
+    }
+  },
+  {
+    "case": "gemini agy 找不到自訂 agent → 系統提示接在訊息前面",
+    "calls": [
+      {
+        "name": "agy",
+        "args": [
+          "--input-format",
+          "stream-json",
+          "--output-format",
+          "stream-json",
+          "--disable-slash-commands",
+          "--model",
+          "gemini-4-neon-medium",
+          "--agent",
+          "ai-meeting-web",
+          "--settings",
+          "<B>/tmp/ai-meeting-room/agy-settings-web.json"
+        ],
+        "stdin": "{\"event\":\"user\",\"message\":{\"content\":\"提示詞\"}}\n",
+        "cwd": "<B>/app/workspace"
+      },
+      {
+        "name": "agy",
+        "args": [
+          "--input-format",
+          "stream-json",
+          "--output-format",
+          "stream-json",
+          "--disable-slash-commands",
+          "--model",
+          "gemini-4-neon-medium",
+          "--settings",
+          "<B>/tmp/ai-meeting-room/agy-settings-web.json"
+        ],
+        "stdin": "{\"event\":\"user\",\"message\":{\"content\":\"You are a participant in a multi-AI roundtable discussion. Reply with your own spoken contribution only, as plain text or light Markdown. You may search the web when needed; do not read or write files.\\n\\n提示詞\"}}\n",
+        "cwd": "<B>/app/workspace"
+      }
+    ],
+    "fetches": [],
+    "notes": [],
+    "result": {
+      "text": "這是 Gemini 的發言。",
+      "model": "gemini-4-neon-medium",
+      "usage": {
+        "input": 30,
+        "cached": 5,
+        "output": 7
+      }
+    }
+  },
+  {
+    "case": "gemini agy 主席找不到自訂 agent",
+    "calls": [
+      {
+        "name": "agy",
+        "args": [
+          "--input-format",
+          "stream-json",
+          "--output-format",
+          "stream-json",
+          "--disable-slash-commands",
+          "--model",
+          "gemini-4-neon-low",
+          "--agent",
+          "ai-meeting-chair",
+          "--settings",
+          "<B>/tmp/ai-meeting-room/agy-settings.json"
+        ],
+        "stdin": "{\"event\":\"user\",\"message\":{\"content\":\"主席\"}}\n",
+        "cwd": "<B>/app/workspace"
+      },
+      {
+        "name": "agy",
+        "args": [
+          "--input-format",
+          "stream-json",
+          "--output-format",
+          "stream-json",
+          "--disable-slash-commands",
+          "--model",
+          "gemini-4-neon-low",
+          "--settings",
+          "<B>/tmp/ai-meeting-room/agy-settings.json"
+        ],
+        "stdin": "{\"event\":\"user\",\"message\":{\"content\":\"You are the chair of a multi-AI roundtable discussion. You do not contribute opinions of your own; you only decide who speaks next, what they should respond to, and how close the participants are to consensus. Reply with exactly one JSON object in the format described in the user message: no Markdown code fences, no explanations, no text before or after the JSON. Do not use tools, do not read or write files.\\n\\n主席\"}}\n",
+        "cwd": "<B>/app/workspace"
+      }
+    ],
+    "fetches": [],
+    "notes": [],
+    "result": {
+      "text": "好的，安排如下：\n```json\n{\"next\":[],\"directive\":{},\"consensus\":0.5,\"open_issues\":[\"尚待釐清的問題\"],\"stop\":false,\"reason\":\"測試安排\"}\n```",
+      "model": "gemini-4-neon-low",
+      "usage": {
+        "input": 30,
+        "cached": 5,
+        "output": 7
+      }
+    }
+  },
+  {
+    "case": "gemini agy 失敗、沒有 API key",
+    "calls": [
+      {
+        "name": "agy",
+        "args": [
+          "--input-format",
+          "stream-json",
+          "--output-format",
+          "stream-json",
+          "--disable-slash-commands",
+          "--model",
+          "gemini-4-neon-medium",
+          "--agent",
+          "ai-meeting",
+          "--settings",
+          "<B>/tmp/ai-meeting-room/agy-settings.json"
+        ],
+        "stdin": "{\"event\":\"user\",\"message\":{\"content\":\"提示詞\"}}\n",
+        "cwd": "<B>/app/workspace"
+      }
+    ],
+    "fetches": [],
+    "notes": [],
+    "error": "stub agy failure"
+  },
+  {
+    "case": "gemini agy 失敗 → 改走 API",
+    "calls": [
+      {
+        "name": "agy",
+        "args": [
+          "--input-format",
+          "stream-json",
+          "--output-format",
+          "stream-json",
+          "--disable-slash-commands",
+          "--model",
+          "gemini-4-neon-high",
+          "--agent",
+          "ai-meeting",
+          "--settings",
+          "<B>/tmp/ai-meeting-room/agy-settings.json"
+        ],
+        "stdin": "{\"event\":\"user\",\"message\":{\"content\":\"提示詞\"}}\n",
+        "cwd": "<B>/app/workspace"
+      }
+    ],
+    "fetches": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-pro-latest:generateContent",
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json",
+          "x-goog-api-key": "test-key"
+        },
+        "body": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "提示詞"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "notes": [
+      "Gemini 訂閱（agy）這次失敗（stub agy failure），改用 API key"
+    ],
+    "result": {
+      "text": "Gemini API 回覆",
+      "model": "gemini-pro-latest",
+      "usage": {
+        "input": 11,
+        "cached": 2,
+        "output": 7
+      }
+    }
+  },
+  {
+    "case": "gemini agy 找不到 agy",
+    "calls": [],
+    "fetches": [],
+    "notes": [],
+    "error": "找不到 agy（<B>/nope.exe）"
+  },
+  {
+    "case": "gemini api 一般發言",
+    "calls": [],
+    "fetches": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-pro-latest:generateContent",
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json",
+          "x-goog-api-key": "test-key"
+        },
+        "body": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "提示詞 API"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "notes": [],
+    "result": {
+      "text": "Gemini API 回覆",
+      "model": "gemini-pro-latest",
+      "usage": {
+        "input": 11,
+        "cached": 2,
+        "output": 7
+      }
+    }
+  },
+  {
+    "case": "gemini api 指定備用模型",
+    "calls": [],
+    "fetches": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-x:generateContent",
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json",
+          "x-goog-api-key": "test-key"
+        },
+        "body": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "提示詞"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "notes": [],
+    "result": {
+      "text": "Gemini API 回覆",
+      "model": "gemini-flash-x",
+      "usage": {
+        "input": 11,
+        "cached": 2,
+        "output": 7
+      }
+    }
+  },
+  {
+    "case": "gemini 看圖改走 API（設定是 agy）",
+    "calls": [],
+    "fetches": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-pro-latest:generateContent",
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json",
+          "x-goog-api-key": "test-key"
+        },
+        "body": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "inline_data": {
+                    "mime_type": "image/png",
+                    "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+                  }
+                },
+                {
+                  "text": "提示詞 img"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "notes": [],
+    "result": {
+      "text": "Gemini API 回覆",
+      "model": "gemini-pro-latest",
+      "usage": {
+        "input": 11,
+        "cached": 2,
+        "output": 7
+      }
+    }
+  },
+  {
+    "case": "gemini api 上網＋補來源",
+    "calls": [],
+    "fetches": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-pro-latest:generateContent",
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json",
+          "x-goog-api-key": "test-key"
+        },
+        "body": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "提示詞 web"
+                }
+              ]
+            }
+          ],
+          "tools": [
+            {
+              "google_search": {}
+            }
+          ]
+        }
+      }
+    ],
+    "notes": [],
+    "result": {
+      "text": "沒有網址的回覆 ```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\"></svg>\n```\n\n來源：A (https://a.example)、https://b.example",
+      "model": "gemini-pro-latest",
+      "usage": {
+        "input": 11,
+        "cached": 2,
+        "output": 7
+      }
+    }
+  },
+  {
+    "case": "gemini api 上網被拒（403）→ 這次不搜尋",
+    "calls": [],
+    "fetches": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gm-403:generateContent",
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json",
+          "x-goog-api-key": "test-key"
+        },
+        "body": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "提示詞"
+                }
+              ]
+            }
+          ],
+          "tools": [
+            {
+              "google_search": {}
+            }
+          ]
+        }
+      },
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gm-403:generateContent",
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json",
+          "x-goog-api-key": "test-key"
+        },
+        "body": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "提示詞"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "notes": [
+      "Gemini 無法使用上網搜尋（403：search not allowed），這次改成不搜尋；30 分鐘內不再嘗試"
+    ],
+    "result": {
+      "text": "不搜尋的回覆",
+      "model": "gm-403",
+      "usage": {
+        "input": 11,
+        "cached": 2,
+        "output": 7
+      }
+    }
+  },
+  {
+    "case": "gemini api 上網被拒之後 30 分鐘內不再試",
+    "calls": [],
+    "fetches": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gm-403:generateContent",
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json",
+          "x-goog-api-key": "test-key"
+        },
+        "body": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "提示詞"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "notes": [],
+    "result": {
+      "text": "Gemini API 回覆",
+      "model": "gm-403",
+      "usage": {
+        "input": 11,
+        "cached": 2,
+        "output": 7
+      }
+    }
+  },
+  {
+    "case": "gemini api 主席（system_instruction）",
+    "calls": [],
+    "fetches": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-pro-latest:generateContent",
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json",
+          "x-goog-api-key": "test-key"
+        },
+        "body": {
+          "system_instruction": {
+            "parts": [
+              {
+                "text": "You are the chair of a multi-AI roundtable discussion. You do not contribute opinions of your own; you only decide who speaks next, what they should respond to, and how close the participants are to consensus. Reply with exactly one JSON object in the format described in the user message: no Markdown code fences, no explanations, no text before or after the JSON. Do not use tools, do not read or write files."
+              }
+            ]
+          },
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "主席提示詞"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "notes": [],
+    "result": {
+      "text": "Gemini API 回覆",
+      "model": "gemini-pro-latest",
+      "usage": {
+        "input": 11,
+        "cached": 2,
+        "output": 7
+      }
+    }
+  },
+  {
+    "case": "gemini api 400 錯誤",
+    "calls": [],
+    "fetches": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-pro-latest:generateContent",
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json",
+          "x-goog-api-key": "test-key"
+        },
+        "body": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "提示詞"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "notes": [],
+    "error": "bad request"
+  },
+  {
+    "case": "gemini api 空白回覆",
+    "calls": [],
+    "fetches": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-pro-latest:generateContent",
+        "method": "POST",
+        "headers": {
+          "Content-Type": "application/json",
+          "x-goog-api-key": "test-key"
+        },
+        "body": {
+          "contents": [
+            {
+              "role": "user",
+              "parts": [
+                {
+                  "text": "提示詞"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "notes": [],
+    "error": "Gemini 回傳空白內容（SAFETY）"
+  },
+  {
+    "case": "gemini api 沒有 key",
+    "calls": [],
+    "fetches": [],
+    "notes": [],
+    "error": "尚未設定 Gemini API key（見 README）"
+  },
+  {
+    "case": "實作 claude perm=check web=false",
+    "calls": [
+      {
+        "name": "claude",
+        "args": [
+          "-p",
+          "--append-system-prompt-file",
+          "<B>/tmp/ai-meeting-room/impl-system.txt",
+          "--restricted",
+          "--tools",
+          "Read,Edit,Write,Glob,Grep",
+          "--allowedTools",
+          "Read,Edit,Write,Glob,Grep",
+          "--disallowedTools",
+          "Bash,WebFetch,WebSearch",
+          "--permission-mode",
+          "acceptEdits",
+          "--permission-prompts",
+          "none",
+          "--setting-sources",
+          "",
+          "--disable-slash-commands",
+          "--strict-mcp-config",
+          "--no-session-persistence",
+          "--output-format",
+          "json",
+          "--model",
+          "opus"
+        ],
+        "stdin": "請照方案實作。",
+        "cwd": "<B>/wt-claude"
+      }
+    ],
+    "fetches": [],
+    "notes": [],
+    "result": {
+      "text": "Claude 已修改 stub-change.txt",
+      "usage": {
+        "input": 112,
+        "cached": 4,
+        "output": 26
+      },
+      "model": "opus"
+    }
+  },
+  {
+    "case": "實作 claude perm=check web=false {\"impl\":{\"allowCommands\":true}}",
+    "calls": [
+      {
+        "name": "claude",
+        "args": [
+          "-p",
+          "--append-system-prompt-file",
+          "<B>/tmp/ai-meeting-room/impl-system.txt",
+          "--restricted",
+          "--tools",
+          "Read,Edit,Write,Glob,Grep,Bash",
+          "--allowedTools",
+          "Read,Edit,Write,Glob,Grep,Bash",
+          "--disallowedTools",
+          "WebFetch,WebSearch",
+          "--permission-mode",
+          "acceptEdits",
+          "--permission-prompts",
+          "none",
+          "--setting-sources",
+          "",
+          "--disable-slash-commands",
+          "--strict-mcp-config",
+          "--no-session-persistence",
+          "--output-format",
+          "json",
+          "--model",
+          "opus"
+        ],
+        "stdin": "請照方案實作。",
+        "cwd": "<B>/wt-claude"
+      }
+    ],
+    "fetches": [],
+    "notes": [],
+    "result": {
+      "text": "Claude 已修改 stub-change.txt",
+      "usage": {
+        "input": 112,
+        "cached": 4,
+        "output": 26
+      },
+      "model": "opus"
+    }
+  },
+  {
+    "case": "實作 claude perm=auto web=false",
+    "calls": [
+      {
+        "name": "claude",
+        "args": [
+          "-p",
+          "--append-system-prompt-file",
+          "<B>/tmp/ai-meeting-room/impl-system-run.txt",
+          "--restricted",
+          "--tools",
+          "Read,Edit,Write,Glob,Grep,Bash",
+          "--disallowedTools",
+          "WebFetch,WebSearch",
+          "--permission-mode",
+          "auto",
+          "--permission-prompts",
+          "none",
+          "--setting-sources",
+          "",
+          "--disable-slash-commands",
+          "--strict-mcp-config",
+          "--no-session-persistence",
+          "--output-format",
+          "json",
+          "--model",
+          "opus"
+        ],
+        "stdin": "請照方案實作。",
+        "cwd": "<B>/wt-claude"
+      }
+    ],
+    "fetches": [],
+    "notes": [],
+    "result": {
+      "text": "Claude 已修改 stub-change.txt",
+      "usage": {
+        "input": 112,
+        "cached": 4,
+        "output": 26
+      },
+      "model": "opus"
+    }
+  },
+  {
+    "case": "實作 claude perm=auto web=true",
+    "calls": [
+      {
+        "name": "claude",
+        "args": [
+          "-p",
+          "--append-system-prompt-file",
+          "<B>/tmp/ai-meeting-room/impl-system-run.txt",
+          "--restricted",
+          "--tools",
+          "Read,Edit,Write,Glob,Grep,Bash,WebFetch,WebSearch",
+          "--permission-mode",
+          "auto",
+          "--permission-prompts",
+          "none",
+          "--setting-sources",
+          "",
+          "--disable-slash-commands",
+          "--strict-mcp-config",
+          "--no-session-persistence",
+          "--output-format",
+          "json",
+          "--model",
+          "opus"
+        ],
+        "stdin": "請照方案實作。",
+        "cwd": "<B>/wt-claude"
+      }
+    ],
+    "fetches": [],
+    "notes": [],
+    "result": {
+      "text": "Claude 已修改 stub-change.txt",
+      "usage": {
+        "input": 112,
+        "cached": 4,
+        "output": 26
+      },
+      "model": "opus"
+    }
+  },
+  {
+    "case": "實作 claude perm=full web=false",
+    "calls": [
+      {
+        "name": "claude",
+        "args": [
+          "-p",
+          "--append-system-prompt-file",
+          "<B>/tmp/ai-meeting-room/impl-system-run.txt",
+          "--tools",
+          "Read,Edit,Write,Glob,Grep,Bash",
+          "--disallowedTools",
+          "WebFetch,WebSearch",
+          "--permission-mode",
+          "bypassPermissions",
+          "--allow-dangerously-skip-permissions",
+          "--permission-prompts",
+          "none",
+          "--setting-sources",
+          "",
+          "--disable-slash-commands",
+          "--strict-mcp-config",
+          "--no-session-persistence",
+          "--output-format",
+          "json",
+          "--model",
+          "opus"
+        ],
+        "stdin": "請照方案實作。",
+        "cwd": "<B>/wt-claude"
+      }
+    ],
+    "fetches": [],
+    "notes": [],
+    "result": {
+      "text": "Claude 已修改 stub-change.txt",
+      "usage": {
+        "input": 112,
+        "cached": 4,
+        "output": 26
+      },
+      "model": "opus"
+    }
+  },
+  {
+    "case": "實作 claude perm=full web=true",
+    "calls": [
+      {
+        "name": "claude",
+        "args": [
+          "-p",
+          "--append-system-prompt-file",
+          "<B>/tmp/ai-meeting-room/impl-system-run.txt",
+          "--tools",
+          "Read,Edit,Write,Glob,Grep,Bash,WebFetch,WebSearch",
+          "--permission-mode",
+          "bypassPermissions",
+          "--allow-dangerously-skip-permissions",
+          "--permission-prompts",
+          "none",
+          "--setting-sources",
+          "",
+          "--disable-slash-commands",
+          "--strict-mcp-config",
+          "--no-session-persistence",
+          "--output-format",
+          "json",
+          "--model",
+          "opus"
+        ],
+        "stdin": "請照方案實作。",
+        "cwd": "<B>/wt-claude"
+      }
+    ],
+    "fetches": [],
+    "notes": [],
+    "result": {
+      "text": "Claude 已修改 stub-change.txt",
+      "usage": {
+        "input": 112,
+        "cached": 4,
+        "output": 26
+      },
+      "model": "opus"
+    }
+  },
+  {
+    "case": "實作 claude perm=undefined web=false",
+    "calls": [
+      {
+        "name": "claude",
+        "args": [
+          "-p",
+          "--append-system-prompt-file",
+          "<B>/tmp/ai-meeting-room/impl-system.txt",
+          "--restricted",
+          "--tools",
+          "Read,Edit,Write,Glob,Grep",
+          "--allowedTools",
+          "Read,Edit,Write,Glob,Grep",
+          "--disallowedTools",
+          "Bash,WebFetch,WebSearch",
+          "--permission-mode",
+          "acceptEdits",
+          "--permission-prompts",
+          "none",
+          "--setting-sources",
+          "",
+          "--disable-slash-commands",
+          "--strict-mcp-config",
+          "--no-session-persistence",
+          "--output-format",
+          "json",
+          "--model",
+          "opus"
+        ],
+        "stdin": "請照方案實作。",
+        "cwd": "<B>/wt-claude"
+      }
+    ],
+    "fetches": [],
+    "notes": [],
+    "result": {
+      "text": "Claude 已修改 stub-change.txt",
+      "usage": {
+        "input": 112,
+        "cached": 4,
+        "output": 26
+      },
+      "model": "opus"
+    }
+  },
+  {
+    "case": "實作 gpt perm=check web=true",
+    "calls": [
+      {
+        "name": "codex",
+        "args": [
+          "mcp",
+          "list",
+          "--json",
+          "-c",
+          "features.plugins=false",
+          "-c",
+          "features.apps=false",
+          "-c",
+          "features.browser_use=false",
+          "-c",
+          "features.browser_use_external=false",
+          "-c",
+          "features.in_app_browser=false",
+          "-c",
+          "features.computer_use=false",
+          "-c",
+          "features.image_generation=false",
+          "-c",
+          "features.remote_plugin=false",
+          "-c",
+          "features.plugin_sharing=false",
+          "-c",
+          "features.tool_suggest=false",
+          "-c",
+          "features.skill_search=false",
+          "-c",
+          "features.skill_mcp_dependency_install=false",
+          "-c",
+          "features.hooks=false",
+          "-c",
+          "features.multi_agent=false",
+          "-c",
+          "features.goals=false"
+        ],
+        "stdin": "",
+        "cwd": "<B>/app/workspace"
+      },
+      {
+        "name": "codex",
+        "args": [
+          "exec",
+          "--skip-git-repo-check",
+          "--ephemeral",
+          "--sandbox",
+          "workspace-write",
+          "--color",
+          "never",
+          "-C",
+          "<B>/wt-gpt",
+          "--json",
+          "-o",
+          "<B>/tmp/ai-meeting-room/codex-impl-<TAG>.txt",
+          "--disable",
+          "plugins",
+          "--disable",
+          "apps",
+          "--disable",
+          "browser_use",
+          "--disable",
+          "browser_use_external",
+          "--disable",
+          "in_app_browser",
+          "--disable",
+          "computer_use",
+          "--disable",
+          "image_generation",
+          "--disable",
+          "remote_plugin",
+          "--disable",
+          "plugin_sharing",
+          "--disable",
+          "tool_suggest",
+          "--disable",
+          "skill_search",
+          "--disable",
+          "skill_mcp_dependency_install",
+          "--disable",
+          "hooks",
+          "--disable",
+          "multi_agent",
+          "--disable",
+          "goals",
+          "-c",
+          "web_search=disabled",
+          "-c",
+          "sandbox_workspace_write.network_access=false",
+          "-c",
+          "approval_policy=never",
+          "-c",
+          "mcp_servers.foo-server.enabled=false",
+          "-"
+        ],
+        "stdin": "You are the implementer chosen by a multi-AI meeting. Implement the agreed plan by editing files in the current working directory, which is an isolated git worktree. Only read and edit files inside this folder; keep changes minimal and focused. Do not run git commit, switch branches, install packages or access the network. When done, reply with a short summary of what you changed.\n\n請照方案實作。",
+        "cwd": "<B>/wt-gpt"
+      }
+    ],
+    "fetches": [],
+    "notes": [],
+    "result": {
+      "text": "GPT 已修改 stub-change.txt",
+      "usage": {
+        "input": 21,
+        "cached": 5,
+        "output": 7
+      },
+      "model": ""
+    }
+  },
+  {
+    "case": "實作 gpt perm=auto web=false",
+    "calls": [
+      {
+        "name": "codex",
+        "args": [
+          "exec",
+          "--skip-git-repo-check",
+          "--ephemeral",
+          "--sandbox",
+          "workspace-write",
+          "--color",
+          "never",
+          "-C",
+          "<B>/wt-gpt",
+          "--json",
+          "-o",
+          "<B>/tmp/ai-meeting-room/codex-impl-<TAG>.txt",
+          "--disable",
+          "plugins",
+          "--disable",
+          "apps",
+          "--disable",
+          "browser_use",
+          "--disable",
+          "browser_use_external",
+          "--disable",
+          "in_app_browser",
+          "--disable",
+          "computer_use",
+          "--disable",
+          "image_generation",
+          "--disable",
+          "remote_plugin",
+          "--disable",
+          "plugin_sharing",
+          "--disable",
+          "tool_suggest",
+          "--disable",
+          "skill_search",
+          "--disable",
+          "skill_mcp_dependency_install",
+          "--disable",
+          "hooks",
+          "--disable",
+          "multi_agent",
+          "--disable",
+          "goals",
+          "-c",
+          "web_search=disabled",
+          "-c",
+          "sandbox_workspace_write.network_access=true",
+          "-c",
+          "approval_policy=never",
+          "-c",
+          "mcp_servers.foo-server.enabled=false",
+          "-"
+        ],
+        "stdin": "You are the implementer chosen by a multi-AI meeting. Implement the agreed plan by editing files in the current working directory, which is an isolated git worktree. Work only inside this folder; keep changes minimal and focused. You may run commands here to build and test your work and to install dependencies the project already declares. Do not run git commit, switch branches, change git config, or touch anything outside this folder. When done, reply with a short summary of what you changed and what you verified.\n\n請照方案實作。",
+        "cwd": "<B>/wt-gpt"
+      }
+    ],
+    "fetches": [],
+    "notes": [],
+    "result": {
+      "text": "GPT 已修改 stub-change.txt",
+      "usage": {
+        "input": 21,
+        "cached": 5,
+        "output": 7
+      },
+      "model": ""
+    }
+  },
+  {
+    "case": "實作 gpt perm=auto web=true",
+    "calls": [
+      {
+        "name": "codex",
+        "args": [
+          "exec",
+          "--skip-git-repo-check",
+          "--ephemeral",
+          "--sandbox",
+          "workspace-write",
+          "--color",
+          "never",
+          "-C",
+          "<B>/wt-gpt",
+          "--json",
+          "-o",
+          "<B>/tmp/ai-meeting-room/codex-impl-<TAG>.txt",
+          "--disable",
+          "plugins",
+          "--disable",
+          "apps",
+          "--disable",
+          "browser_use",
+          "--disable",
+          "browser_use_external",
+          "--disable",
+          "in_app_browser",
+          "--disable",
+          "computer_use",
+          "--disable",
+          "image_generation",
+          "--disable",
+          "remote_plugin",
+          "--disable",
+          "plugin_sharing",
+          "--disable",
+          "tool_suggest",
+          "--disable",
+          "skill_search",
+          "--disable",
+          "skill_mcp_dependency_install",
+          "--disable",
+          "hooks",
+          "--disable",
+          "multi_agent",
+          "--disable",
+          "goals",
+          "-c",
+          "web_search=live",
+          "-c",
+          "sandbox_workspace_write.network_access=true",
+          "-c",
+          "approval_policy=never",
+          "-c",
+          "mcp_servers.foo-server.enabled=false",
+          "-"
+        ],
+        "stdin": "You are the implementer chosen by a multi-AI meeting. Implement the agreed plan by editing files in the current working directory, which is an isolated git worktree. Work only inside this folder; keep changes minimal and focused. You may run commands here to build and test your work and to install dependencies the project already declares. Do not run git commit, switch branches, change git config, or touch anything outside this folder. When done, reply with a short summary of what you changed and what you verified.\n\n請照方案實作。",
+        "cwd": "<B>/wt-gpt"
+      }
+    ],
+    "fetches": [],
+    "notes": [],
+    "result": {
+      "text": "GPT 已修改 stub-change.txt",
+      "usage": {
+        "input": 21,
+        "cached": 5,
+        "output": 7
+      },
+      "model": ""
+    }
+  },
+  {
+    "case": "實作 gpt perm=full web=true",
+    "calls": [
+      {
+        "name": "codex",
+        "args": [
+          "exec",
+          "--skip-git-repo-check",
+          "--ephemeral",
+          "--sandbox",
+          "danger-full-access",
+          "--color",
+          "never",
+          "-C",
+          "<B>/wt-gpt",
+          "--json",
+          "-o",
+          "<B>/tmp/ai-meeting-room/codex-impl-<TAG>.txt",
+          "--disable",
+          "plugins",
+          "--disable",
+          "apps",
+          "--disable",
+          "browser_use",
+          "--disable",
+          "browser_use_external",
+          "--disable",
+          "in_app_browser",
+          "--disable",
+          "computer_use",
+          "--disable",
+          "image_generation",
+          "--disable",
+          "remote_plugin",
+          "--disable",
+          "plugin_sharing",
+          "--disable",
+          "tool_suggest",
+          "--disable",
+          "skill_search",
+          "--disable",
+          "skill_mcp_dependency_install",
+          "--disable",
+          "hooks",
+          "--disable",
+          "multi_agent",
+          "--disable",
+          "goals",
+          "-c",
+          "web_search=live",
+          "-c",
+          "approval_policy=never",
+          "-c",
+          "mcp_servers.foo-server.enabled=false",
+          "-"
+        ],
+        "stdin": "You are the implementer chosen by a multi-AI meeting. Implement the agreed plan by editing files in the current working directory, which is an isolated git worktree. Work only inside this folder; keep changes minimal and focused. You may run commands here to build and test your work and to install dependencies the project already declares. Do not run git commit, switch branches, change git config, or touch anything outside this folder. When done, reply with a short summary of what you changed and what you verified.\n\n請照方案實作。",
+        "cwd": "<B>/wt-gpt"
+      }
+    ],
+    "fetches": [],
+    "notes": [],
+    "result": {
+      "text": "GPT 已修改 stub-change.txt",
+      "usage": {
+        "input": 21,
+        "cached": 5,
+        "output": 7
+      },
+      "model": ""
+    }
+  },
+  {
+    "case": "實作 gpt perm=undefined web=false",
+    "calls": [
+      {
+        "name": "codex",
+        "args": [
+          "exec",
+          "--skip-git-repo-check",
+          "--ephemeral",
+          "--sandbox",
+          "workspace-write",
+          "--color",
+          "never",
+          "-C",
+          "<B>/wt-gpt",
+          "--json",
+          "-o",
+          "<B>/tmp/ai-meeting-room/codex-impl-<TAG>.txt",
+          "--disable",
+          "plugins",
+          "--disable",
+          "apps",
+          "--disable",
+          "browser_use",
+          "--disable",
+          "browser_use_external",
+          "--disable",
+          "in_app_browser",
+          "--disable",
+          "computer_use",
+          "--disable",
+          "image_generation",
+          "--disable",
+          "remote_plugin",
+          "--disable",
+          "plugin_sharing",
+          "--disable",
+          "tool_suggest",
+          "--disable",
+          "skill_search",
+          "--disable",
+          "skill_mcp_dependency_install",
+          "--disable",
+          "hooks",
+          "--disable",
+          "multi_agent",
+          "--disable",
+          "goals",
+          "-c",
+          "web_search=disabled",
+          "-c",
+          "sandbox_workspace_write.network_access=false",
+          "-c",
+          "approval_policy=never",
+          "-c",
+          "mcp_servers.foo-server.enabled=false",
+          "-"
+        ],
+        "stdin": "You are the implementer chosen by a multi-AI meeting. Implement the agreed plan by editing files in the current working directory, which is an isolated git worktree. Only read and edit files inside this folder; keep changes minimal and focused. Do not run git commit, switch branches, install packages or access the network. When done, reply with a short summary of what you changed.\n\n請照方案實作。",
+        "cwd": "<B>/wt-gpt"
+      }
+    ],
+    "fetches": [],
+    "notes": [],
+    "result": {
+      "text": "GPT 已修改 stub-change.txt",
+      "usage": {
+        "input": 21,
+        "cached": 5,
+        "output": 7
+      },
+      "model": ""
+    }
+  },
+  {
+    "case": "實作 gpt 指定模型",
+    "calls": [
+      {
+        "name": "codex",
+        "args": [
+          "exec",
+          "--skip-git-repo-check",
+          "--ephemeral",
+          "--sandbox",
+          "workspace-write",
+          "--color",
+          "never",
+          "-C",
+          "<B>/wt-gpt",
+          "--json",
+          "-o",
+          "<B>/tmp/ai-meeting-room/codex-impl-<TAG>.txt",
+          "--disable",
+          "plugins",
+          "--disable",
+          "apps",
+          "--disable",
+          "browser_use",
+          "--disable",
+          "browser_use_external",
+          "--disable",
+          "in_app_browser",
+          "--disable",
+          "computer_use",
+          "--disable",
+          "image_generation",
+          "--disable",
+          "remote_plugin",
+          "--disable",
+          "plugin_sharing",
+          "--disable",
+          "tool_suggest",
+          "--disable",
+          "skill_search",
+          "--disable",
+          "skill_mcp_dependency_install",
+          "--disable",
+          "hooks",
+          "--disable",
+          "multi_agent",
+          "--disable",
+          "goals",
+          "-c",
+          "web_search=disabled",
+          "-c",
+          "sandbox_workspace_write.network_access=true",
+          "-c",
+          "approval_policy=never",
+          "-c",
+          "mcp_servers.foo-server.enabled=false",
+          "-m",
+          "gpt-6.2-sol",
+          "-"
+        ],
+        "stdin": "You are the implementer chosen by a multi-AI meeting. Implement the agreed plan by editing files in the current working directory, which is an isolated git worktree. Work only inside this folder; keep changes minimal and focused. You may run commands here to build and test your work and to install dependencies the project already declares. Do not run git commit, switch branches, change git config, or touch anything outside this folder. When done, reply with a short summary of what you changed and what you verified.\n\n請實作",
+        "cwd": "<B>/wt-gpt"
+      }
+    ],
+    "fetches": [],
+    "notes": [],
+    "result": {
+      "text": "GPT 已修改 stub-change.txt",
+      "usage": {
+        "input": 21,
+        "cached": 5,
+        "output": 7
+      },
+      "model": "gpt-6.2-sol"
+    }
+  },
+  {
+    "case": "實作 claude 模型不在清單（退回預設）",
+    "calls": [
+      {
+        "name": "claude",
+        "args": [
+          "-p",
+          "--append-system-prompt-file",
+          "<B>/tmp/ai-meeting-room/impl-system.txt",
+          "--restricted",
+          "--tools",
+          "Read,Edit,Write,Glob,Grep",
+          "--allowedTools",
+          "Read,Edit,Write,Glob,Grep",
+          "--disallowedTools",
+          "Bash,WebFetch,WebSearch",
+          "--permission-mode",
+          "acceptEdits",
+          "--permission-prompts",
+          "none",
+          "--setting-sources",
+          "",
+          "--disable-slash-commands",
+          "--strict-mcp-config",
+          "--no-session-persistence",
+          "--output-format",
+          "json",
+          "--model",
+          "opus"
+        ],
+        "stdin": "請實作",
+        "cwd": "<B>/wt-claude"
+      }
+    ],
+    "fetches": [],
+    "notes": [],
+    "result": {
+      "text": "Claude 已修改 stub-change.txt",
+      "usage": {
+        "input": 112,
+        "cached": 4,
+        "output": 26
+      },
+      "model": "opus"
+    }
+  },
+  {
+    "case": "status agy",
+    "calls": [
+      {
+        "name": "agy",
+        "args": [
+          "--version"
+        ],
+        "stdin": "",
+        "cwd": "<B>/app/workspace"
+      },
+      {
+        "name": "claude",
+        "args": [
+          "auth",
+          "status"
+        ],
+        "stdin": "",
+        "cwd": "<B>/app/workspace"
+      },
+      {
+        "name": "codex",
+        "args": [
+          "login",
+          "status"
+        ],
+        "stdin": "",
+        "cwd": "<B>/app/workspace"
+      }
+    ],
+    "fetches": [],
+    "notes": [],
+    "result": {
+      "claude": {
+        "ok": true,
+        "msg": "已登入（stub）"
+      },
+      "gpt": {
+        "ok": true,
+        "msg": "Logged in using ChatGPT"
+      },
+      "gemini": {
+        "ok": true,
+        "msg": "訂閱（agy，gemini-4-neon-medium）",
+        "tag": "訂閱"
+      }
+    }
+  },
+  {
+    "case": "status api",
+    "calls": [
+      {
+        "name": "claude",
+        "args": [
+          "auth",
+          "status"
+        ],
+        "stdin": "",
+        "cwd": "<B>/app/workspace"
+      },
+      {
+        "name": "codex",
+        "args": [
+          "login",
+          "status"
+        ],
+        "stdin": "",
+        "cwd": "<B>/app/workspace"
+      }
+    ],
+    "fetches": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-pro-latest",
+        "method": "GET",
+        "headers": {
+          "x-goog-api-key": "test-key"
+        },
+        "body": null
+      }
+    ],
+    "notes": [],
+    "result": {
+      "claude": {
+        "ok": true,
+        "msg": "已登入（stub）"
+      },
+      "gpt": {
+        "ok": true,
+        "msg": "Logged in using ChatGPT"
+      },
+      "gemini": {
+        "ok": true,
+        "msg": "Gemini Pro (stub)",
+        "tag": "API"
+      }
+    }
+  },
+  {
+    "case": "status api 404",
+    "calls": [
+      {
+        "name": "claude",
+        "args": [
+          "auth",
+          "status"
+        ],
+        "stdin": "",
+        "cwd": "<B>/app/workspace"
+      },
+      {
+        "name": "codex",
+        "args": [
+          "login",
+          "status"
+        ],
+        "stdin": "",
+        "cwd": "<B>/app/workspace"
+      }
+    ],
+    "fetches": [
+      {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-pro-latest",
+        "method": "GET",
+        "headers": {
+          "x-goog-api-key": "test-key"
+        },
+        "body": null
+      }
+    ],
+    "notes": [],
+    "result": {
+      "claude": {
+        "ok": true,
+        "msg": "已登入（stub）"
+      },
+      "gpt": {
+        "ok": true,
+        "msg": "Logged in using ChatGPT"
+      },
+      "gemini": {
+        "ok": false,
+        "msg": "找不到模型 gemini-pro-latest",
+        "tag": "API"
+      }
+    }
+  },
+  {
+    "case": "status 找不到 agy、沒有 key",
+    "calls": [
+      {
+        "name": "claude",
+        "args": [
+          "auth",
+          "status"
+        ],
+        "stdin": "",
+        "cwd": "<B>/app/workspace"
+      },
+      {
+        "name": "codex",
+        "args": [
+          "login",
+          "status"
+        ],
+        "stdin": "",
+        "cwd": "<B>/app/workspace"
+      }
+    ],
+    "fetches": [],
+    "notes": [],
+    "result": {
+      "claude": {
+        "ok": true,
+        "msg": "已登入（stub）"
+      },
+      "gpt": {
+        "ok": true,
+        "msg": "Logged in using ChatGPT"
+      },
+      "gemini": {
+        "ok": false,
+        "msg": "找不到或無法執行 agy（<B>/nope.exe），也沒設定 API key"
+      }
+    }
+  }
+]

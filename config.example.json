@@ -6,6 +6,11 @@
   "compress": { "enabled": true, "keepRecent": 4, "model": "haiku" },
   "impl": { "timeoutSec": 1200, "checkTimeoutSec": 300, "allowCommands": false },
   "chair": { "timeoutSec": 90 },
+  "api": {
+    "claude": { "key": "", "model": "" },
+    "gpt":    { "key": "", "model": "" },
+    "gemini": { "key": "", "model": "" }
+  },
   "models": {
     "claude": [{ "id": "opus", "label": "Opus 5.5" }, { "id": "sonnet", "label": "Sonnet 5.5" }, { "id": "haiku", "label": "Haiku 5.5" }],
     "gpt": [{ "id": "", "label": "預設（codex 設定）" }, { "id": "gpt-6.2-sol", "label": "GPT-6.2-Sol" }, { "id": "gpt-6.2-astra", "label": "GPT-6.2-Astra" }, { "id": "gpt-6.1-terra", "label": "GPT-6.1 Terra" }, { "id": "gpt-6-luna", "label": "GPT-6-Luna" }],

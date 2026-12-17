@@ -74,6 +74,7 @@ Enter 送出、Shift+Enter 換行、**Esc 停止會議**。在輸入框打 `/` �
 | `gemini.via` | `agy`（預設，走訂閱）或 `api` |
 | `gemini.apiKey` | Gemini API key。`via` 設為 `api` 時必填，走 agy 時當備援。到 https://aistudio.google.com/apikey 申請 |
 | `gemini.agyPath` | agy.exe 不在 `%LOCALAPPDATA%\agy\bin\` 時，填它的完整路徑 |
+| `api.claude/gpt/gemini.key` | 填了就優先走官方 API（按用量計費，`model` 選填）；沒填或 API 失敗就走 CLI。不讀環境變數；實作者固定走 CLI |
 | `gpt.lean` | GPT 精簡模式，預設開。codex 更新後如果出錯，改成 `false` |
 | `timeoutSec` | 每次發言最多等幾秒 |
 | `compress` | 舊紀錄濃縮設定：`enabled`、`keepRecent`（預設 4）、`model`（預設 haiku） |
